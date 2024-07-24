@@ -19,6 +19,15 @@ module Caracal
           def img(*args, &block)
             options = Caracal::Utilities.extract_options!(args)
             options.merge!({ url: args.first }) if args.first
+
+            if options[:url]
+              begin
+                image_data = URI.open(options[:url]).read
+                options[:data] = image_data
+              rescue OpenURI::HTTPError => e
+                raise Caracal::Errors::InvalidModelError, "Failed to fetch image: #{e.message}"
+              end
+            end
             
             model = Caracal::Core::Models::ImageModel.new(options, &block)
             if model.valid?
