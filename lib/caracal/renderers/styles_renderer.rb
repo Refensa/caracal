@@ -1,3 +1,4 @@
+# frozen_string_literal: true
 require 'nokogiri'
 
 require 'caracal/renderers/xml_renderer'

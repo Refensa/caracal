@@ -1,3 +1,4 @@
+# frozen_string_literal: true
 require 'caracal/core/models/page_number_model'
 require 'caracal/errors'
 

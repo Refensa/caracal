@@ -1,3 +1,4 @@
+# frozen_string_literal: true
 require 'caracal/core/models/image_model'
 require 'caracal/errors'
 

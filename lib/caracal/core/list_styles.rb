@@ -1,3 +1,4 @@
+# frozen_string_literal: true
 # encoding: utf-8
 require 'caracal/core/models/list_style_model'
 require 'caracal/errors'

@@ -1,3 +1,4 @@
+# frozen_string_literal: true
 require 'caracal/core/models/base_model'
 require 'caracal/core/models/margin_model'
 require 'caracal/core/models/paragraph_model'
