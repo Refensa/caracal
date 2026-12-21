@@ -1,8 +1,8 @@
 require 'spec_helper'
 
 describe Caracal::Core::Styles do
-  let(:s1) { Caracal::Core::Models::StyleModel.new({ id: 'Dummy', name: 'dummy' }) }
-  let(:s2) { Caracal::Core::Models::StyleModel.new({ id: 'Fake',  name: 'fake' }) }
+  let(:s1) { Caracal::Core::Models::StyleModel.new(id: 'Dummy', name: 'dummy') }
+  let(:s2) { Caracal::Core::Models::StyleModel.new(id: 'Fake',  name: 'fake') }
   
   subject  { Caracal::Document.new }
   
@@ -36,7 +36,7 @@ describe Caracal::Core::Styles do
     describe '.style' do
       it 'delegates to registration method' do
         expect(subject).to receive(:register_style)
-        subject.style({ id: 'heading2', name: 'Heading 2' })
+        subject.style(id: 'heading2', name: 'Heading 2')
       end
     end
     

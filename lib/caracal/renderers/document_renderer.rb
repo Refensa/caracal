@@ -1,3 +1,4 @@
+# frozen_string_literal: true
 require 'nokogiri'
 
 require 'caracal/renderers/xml_renderer'
@@ -120,8 +121,8 @@ module Caracal
           fragment.pop
 
           model.relationships.each do |r_hash|
-            id    = r_hash.delete(:id)              # we can't update the fragment until
-            model = document.relationship(r_hash)   # the parent document assigns the embedded
+            id    = r_hash.delete(:id)               # we can't update the fragment until
+            model = document.relationship(**r_hash)  # the parent document assigns the embedded
             index = model.relationship_id           # relationship an id.
 
             r_node  = fragment.at_xpath("//a:blip[@r:embed='#{ id }']", { a: a_href, r: r_href })
@@ -145,7 +146,7 @@ module Caracal
           raise Caracal::Errors::NoDefaultStyleError 'Document must declare a default paragraph style.'
         end
 
-        rel      = document.relationship({ type: :image, target: model.image_url, data: model.image_data })
+        rel      = document.relationship(type: :image, target: model.image_url, data: model.image_data)
         rel_id   = rel.relationship_id
         rel_name = rel.formatted_target
 
@@ -205,7 +206,7 @@ module Caracal
 
       def render_link(xml, model)
         if model.external?
-          rel = document.relationship({ target: model.link_href, type: :link })
+          rel = document.relationship(target: model.link_href, type: :link)
           hyperlink_options = { 'r:id' => rel.formatted_id }
         else
           hyperlink_options = { 'w:anchor' => model.link_href }

@@ -1,3 +1,4 @@
+# frozen_string_literal: true
 require 'caracal/core/models/base_model'
 require 'caracal/core/models/bookmark_model'
 require 'caracal/core/models/link_model'
@@ -29,10 +30,10 @@ module Caracal
         attr_reader :paragraph_bgcolor
 
         # initialization
-        def initialize(options={}, &block)
+        def initialize(**options, &block)
           content = options.delete(:content) { "" }
-          text content, options.dup, &block
-          super options, &block
+          text(content, **options)
+          super(**options, &block)
         end
 
 
@@ -94,11 +95,10 @@ module Caracal
         #========== SUB-METHODS ===========================
 
         # .bookmarks
-        def bookmark_start(*args, &block)
-          options = Caracal::Utilities.extract_options!(args)
-          options.merge!({ start: true})
+        def bookmark_start(**options, &block)
+          options[:start] = true
 
-          model = Caracal::Core::Models::BookmarkModel.new(options, &block)
+          model = Caracal::Core::Models::BookmarkModel.new(**options, &block)
           if model.valid?
             runs << model
           else
@@ -106,11 +106,10 @@ module Caracal
           end
           model
         end
-        def bookmark_end(*args, &block)
-          options = Caracal::Utilities.extract_options!(args)
-          options.merge!({ start: false})
+        def bookmark_end(**options, &block)
+          options[:start] = false
 
-          model = Caracal::Core::Models::BookmarkModel.new(options, &block)
+          model = Caracal::Core::Models::BookmarkModel.new(**options, &block)
           if model.valid?
             runs << model
           else
@@ -127,12 +126,11 @@ module Caracal
         end
 
         # .link
-        def link(*args, &block)
-          options = Caracal::Utilities.extract_options!(args)
-          options.merge!({ content: args[0] }) if args[0]
-          options.merge!({ href:    args[1] }) if args[1]
+        def link(content = nil, href = nil, **options, &block)
+          options[:content] = content if content
+          options[:href]    = href    if href
 
-          model = Caracal::Core::Models::LinkModel.new(options, &block)
+          model = Caracal::Core::Models::LinkModel.new(**options, &block)
           if model.valid?
             runs << model
           else
@@ -143,17 +141,16 @@ module Caracal
 
         # .page
         def page
-          model = Caracal::Core::Models::PageBreakModel.new({ wrap: false })
+          model = Caracal::Core::Models::PageBreakModel.new(wrap: false)
           runs << model
           model
         end
 
         # .text
-        def text(*args, &block)
-          options = Caracal::Utilities.extract_options!(args)
-          options.merge!({ content: args.first }) if args.first
+        def text(content = nil, **options, &block)
+          options[:content] = content if content
 
-          model = Caracal::Core::Models::TextModel.new(options, &block)
+          model = Caracal::Core::Models::TextModel.new(**options, &block)
           if model.valid?
             runs << model
           else

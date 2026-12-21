@@ -1,3 +1,4 @@
+# frozen_string_literal: true
 require 'caracal/core/models/list_model'
 require 'caracal/core/models/paragraph_model'
 require 'caracal/errors'
@@ -57,10 +58,11 @@ module Caracal
         #=============== SUB-METHODS ===========================
 
         # .ol
-        def ol(options={}, &block)
-          options.merge!({ type: :ordered, level: list_item_level + 1 })
+        def ol(**options, &block)
+          options[:type]  = :ordered
+          options[:level] = list_item_level + 1
 
-          model = Caracal::Core::Models::ListModel.new(options, &block)
+          model = Caracal::Core::Models::ListModel.new(**options, &block)
           if model.valid?
             @nested_list = model
           else
@@ -70,10 +72,11 @@ module Caracal
         end
 
         # .ul
-        def ul(options={}, &block)
-          options.merge!({ type: :unordered, level: list_item_level + 1 })
+        def ul(**options, &block)
+          options[:type]  = :unordered
+          options[:level] = list_item_level + 1
 
-          model = Caracal::Core::Models::ListModel.new(options, &block)
+          model = Caracal::Core::Models::ListModel.new(**options, &block)
           if model.valid?
             @nested_list = model
           else

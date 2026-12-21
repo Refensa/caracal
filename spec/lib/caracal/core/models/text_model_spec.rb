@@ -151,4 +151,10 @@ describe Caracal::Core::Models::TextModel do
 
   end
 
+  describe 'method_missing behaviour' do
+    it 'raises NoMethodError for unknown methods' do
+      expect { subject.align(:center) }.to raise_error(NoMethodError)
+    end
+  end
+
 end

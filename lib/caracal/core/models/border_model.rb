@@ -1,3 +1,4 @@
+# frozen_string_literal: true
 require 'caracal/core/models/base_model'
 
 
@@ -29,14 +30,14 @@ module Caracal
         attr_reader :border_type
         
         # initialization
-        def initialize(options={}, &block)
+        def initialize(**options, &block)
           @border_color   = DEFAULT_BORDER_COLOR
           @border_line    = DEFAULT_BORDER_LINE
           @border_size    = DEFAULT_BORDER_SIZE
           @border_spacing = DEFAULT_BORDER_SPACING
           @border_type    = DEFAULT_BORDER_TYPE
           
-          super options, &block
+          super(**options, &block)
         end
         
         

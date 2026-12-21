@@ -1,3 +1,4 @@
+# frozen_string_literal: true
 require 'caracal/core/models/base_model'
 require 'caracal/core/models/margin_model'
 require 'caracal/core/models/paragraph_model'
@@ -18,7 +19,7 @@ module Caracal
 
         # constants
         const_set(:DEFAULT_CELL_BACKGROUND,       'ffffff')
-        const_set(:DEFAULT_CELL_MARGINS,          Caracal::Core::Models::MarginModel.new({ top: 100, bottom: 100, left: 100, right: 100 }))
+        const_set(:DEFAULT_CELL_MARGINS,          Caracal::Core::Models::MarginModel.new(top: 100, bottom: 100, left: 100, right: 100))
         const_set(:DEFAULT_CELL_VERTICAL_ALIGN,   :top)
 
         # accessors
@@ -30,16 +31,16 @@ module Caracal
         attr_reader :cell_colspan
 
         # initialization
-        def initialize(options={}, &block)
+        def initialize(**options, &block)
           @cell_background      = DEFAULT_CELL_BACKGROUND
           @cell_margins         = DEFAULT_CELL_MARGINS
           @cell_vertical_align  = DEFAULT_CELL_VERTICAL_ALIGN
 
           if content = options.delete(:content)
-            p content, options.dup, &block
+            p(content, **options)
           end
 
-          super options, &block
+          super(**options, &block)
 
           p_klass = Caracal::Core::Models::ParagraphModel     # the final tag in a table cell
           unless contents.last.is_a? p_klass                  # *must* be a paragraph for OOXML
@@ -68,11 +69,7 @@ module Caracal
         #
         # In all cases, invalid options will simply be ignored.
         #
-        def apply_styles(opts={})
-          # make dup of options so we don't
-          # harm args sent to sibling cells
-          options = opts.dup
-
+        def apply_styles(**options)
           # first, try apply to self
           options.each do |(k,v)|
             send(k, v)  if respond_to?(k)
@@ -134,8 +131,8 @@ module Caracal
 
         # models
         [:margins].each do |m|
-          define_method "#{ m }" do |options = {}, &block|
-            instance_variable_set("@cell_#{ m }", Caracal::Core::Models::MarginModel.new(options, &block))
+          define_method m do |**options, &block|
+            instance_variable_set("@cell_#{m}", Caracal::Core::Models::MarginModel.new(**options, &block))
           end
         end
 

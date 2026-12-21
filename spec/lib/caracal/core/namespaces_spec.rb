@@ -1,8 +1,8 @@
 require 'spec_helper'
 
 describe Caracal::Core::Namespaces do
-  let(:m1) { Caracal::Core::Models::NamespaceModel.new({ prefix: 'com', href: 'http://www.example.com' }) }
-  let(:m2) { Caracal::Core::Models::NamespaceModel.new({ prefix: 'org', href: 'http://www.example.org' }) }
+  let(:m1) { Caracal::Core::Models::NamespaceModel.new(prefix: 'com', href: 'http://www.example.com') }
+  let(:m2) { Caracal::Core::Models::NamespaceModel.new(prefix: 'org', href: 'http://www.example.org') }
 
   subject  { Caracal::Document.new }
 
@@ -33,7 +33,7 @@ describe Caracal::Core::Namespaces do
     describe '.namespace' do
       it 'delegates to registration method' do
         expect(subject).to receive(:register_namespace)
-        subject.namespace({ prefix: 'dummy', href: 'http://www.dummy.com' })
+        subject.namespace(prefix: 'dummy', href: 'http://www.dummy.com')
       end
     end
 

@@ -1,3 +1,4 @@
+# frozen_string_literal: true
 require 'caracal/core/models/base_model'
 
 module Caracal
@@ -20,8 +21,8 @@ module Caracal
         attr_reader :iframe_relationships
 
         # initialization
-        def initialize(options={}, &block)
-          super options, &block
+        def initialize(**options, &block)
+          super(**options, &block)
         end
 
 

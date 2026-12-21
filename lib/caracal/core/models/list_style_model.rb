@@ -1,3 +1,4 @@
+# frozen_string_literal: true
 module Caracal
   module Core
     module Models
@@ -32,14 +33,14 @@ module Caracal
         
         
         # initialization
-        def initialize(options={}, &block)
+        def initialize(**options, &block)
           @style_align   = DEFAULT_STYLE_ALIGN
           @style_left    = DEFAULT_STYLE_LEFT
           @style_indent  = DEFAULT_STYLE_INDENT
           @style_start   = DEFAULT_STYLE_START
           @style_restart = DEFAULT_STYLE_RESTART
           
-          super options, &block
+          super(**options, &block)
         end
         
         

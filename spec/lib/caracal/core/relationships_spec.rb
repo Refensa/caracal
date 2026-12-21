@@ -1,8 +1,8 @@
 require 'spec_helper'
 
 describe Caracal::Core::Relationships do
-  let(:m1) { Caracal::Core::Models::RelationshipModel.new({ target: 'footer.xml', type: :footer }) }
-  let(:m2) { Caracal::Core::Models::RelationshipModel.new({ target: 'setting.xml', type: :setting }) }
+  let(:m1) { Caracal::Core::Models::RelationshipModel.new(target: 'footer.xml', type: :footer) }
+  let(:m2) { Caracal::Core::Models::RelationshipModel.new(target: 'setting.xml', type: :setting) }
 
   subject  { Caracal::Document.new }
 
@@ -36,7 +36,7 @@ describe Caracal::Core::Relationships do
     describe '.relationship' do
       it 'delegates to registration method' do
         expect(subject).to receive(:register_relationship)
-        subject.relationship({ target: 'new.gif', type: :image })
+        subject.relationship(target: 'new.gif', type: :image)
       end
     end
 

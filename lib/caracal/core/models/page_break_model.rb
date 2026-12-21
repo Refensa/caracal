@@ -1,3 +1,4 @@
+# frozen_string_literal: true
 require 'caracal/core/models/base_model'
 
 
@@ -27,10 +28,10 @@ module Caracal
         attr_reader :page_break_wrap
 
         # initialization
-        def initialize(options={}, &block)
+        def initialize(**options, &block)
           @page_break_wrap = DEFAULT_PAGE_BREAK_WRAP
 
-          super options, &block
+          super(**options, &block)
         end
 
 

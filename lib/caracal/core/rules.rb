@@ -1,3 +1,4 @@
+# frozen_string_literal: true
 require 'caracal/core/models/rule_model'
 require 'caracal/errors'
 
@@ -16,8 +17,8 @@ module Caracal
           # Public Methods
           #-------------------------------------------------------------
           
-          def hr(options={}, &block)
-            model = Caracal::Core::Models::RuleModel.new(options, &block)
+          def hr(**options, &block)
+            model = Caracal::Core::Models::RuleModel.new(**options, &block)
             
             if model.valid?
               contents << model

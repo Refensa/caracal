@@ -1,3 +1,4 @@
+# frozen_string_literal: true
 require 'caracal/core/models/iframe_model'
 require 'caracal/errors'
 
@@ -16,12 +17,12 @@ module Caracal
           # Public Methods
           #-------------------------------------------------------------
 
-          def iframe(options={}, &block)
-            model = Caracal::Core::Models::IFrameModel.new(options, &block)
+          def iframe(**options, &block)
+            model = Caracal::Core::Models::IFrameModel.new(**options, &block)
             if model.valid?
               model.preprocess!
               model.namespaces.each do |(prefix, href)|
-                namespace({ prefix: prefix, href: href })
+                namespace(prefix: prefix, href: href)
               end
               model.ignorables.each do |prefix|
                 ignorable(prefix)

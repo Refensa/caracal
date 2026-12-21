@@ -1,3 +1,4 @@
+# frozen_string_literal: true
 require 'caracal/core/models/list_model'
 require 'caracal/errors'
 
@@ -18,10 +19,11 @@ module Caracal
           
           #============== ATTRIBUTES ==========================
           
-          def ol(options={}, &block)
-            options.merge!({ type: :ordered, level: 0 })
-            
-            model = Caracal::Core::Models::ListModel.new(options, &block)
+          def ol(**options, &block)
+            options[:type]  = :ordered
+            options[:level] = 0
+
+            model = Caracal::Core::Models::ListModel.new(**options, &block)
             if model.valid?
               contents << model
             else
@@ -30,10 +32,11 @@ module Caracal
             model
           end
           
-          def ul(options={}, &block)
-            options.merge!({ type: :unordered, level: 0 })
-            
-            model = Caracal::Core::Models::ListModel.new(options, &block)
+          def ul(**options, &block)
+            options[:type]  = :unordered
+            options[:level] = 0
+
+            model = Caracal::Core::Models::ListModel.new(**options, &block)
             if model.valid?
               contents << model
             else

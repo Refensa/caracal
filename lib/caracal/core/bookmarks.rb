@@ -1,3 +1,4 @@
+# frozen_string_literal: true
 require 'caracal/core/models/bookmark_model'
 require 'caracal/errors'
 
@@ -18,11 +19,10 @@ module Caracal
 
           #========== BOOKMARKS ===========================
 
-          def bookmark_start(*args, &block)
-            options = Caracal::Utilities.extract_options!(args)
-            options.merge!({ start: true})
+          def bookmark_start(**options, &block)
+            options[:start] = true
 
-            model = Caracal::Core::Models::BookmarkModel.new(options, &block)
+            model = Caracal::Core::Models::BookmarkModel.new(**options, &block)
             if model.valid?
               contents << model
             else
@@ -31,11 +31,10 @@ module Caracal
             model
           end
 
-          def bookmark_end(*args, &block)
-            options = Caracal::Utilities.extract_options!(args)
-            options.merge!({ start: false})
+          def bookmark_end(**options, &block)
+            options[:start] = false
 
-            model = Caracal::Core::Models::BookmarkModel.new(options, &block)
+            model = Caracal::Core::Models::BookmarkModel.new(**options, &block)
             if model.valid?
               contents << model
             else

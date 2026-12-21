@@ -1,3 +1,17 @@
+#### v2.0.0
+
+* Breaking Changes
+  * Requires Ruby 3.1 or newer.
+  * Requires `rubyzip` 3.4 or newer (fixes CVE-2026-85396) and `nokogiri` 1.16 or newer.
+  * Removed `TextModel#method_missing`. Unknown methods called inside a text run block (for example a paragraph-level `align` inside `text('x') { ... }`) now raise `NoMethodError` instead of being silently ignored.
+  * Removed `Caracal::Utilities.extract_options!`.
+  * String literals in the library are now frozen (`frozen_string_literal: true`).
+
+* Enhancements
+  * DSL methods and models now use Ruby 3 keyword arguments internally. A trailing positional options hash (`p 'x', { align: :center }`) is still accepted.
+  * Added renderer specs for the document, fonts and styles renderers.
+
+
 #### v1.4.1
 
 * Bug Fixes

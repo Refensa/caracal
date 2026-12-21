@@ -1,3 +1,4 @@
+# frozen_string_literal: true
 require 'caracal/core/models/table_model'
 require 'caracal/errors'
 
@@ -16,11 +17,10 @@ module Caracal
           # Public Methods
           #-------------------------------------------------------------
           
-          def table(*args, &block)
-            options = Caracal::Utilities.extract_options!(args)
-            options.merge!({ data: args.first }) if args.first
-            
-            model = Caracal::Core::Models::TableModel.new(options, &block)
+          def table(data = nil, **options, &block)
+            options[:data] = data if data
+
+            model = Caracal::Core::Models::TableModel.new(**options, &block)
             if respond_to?(:page_width)
               container_width = page_width - page_margin_left - page_margin_right
               model.calculate_width(container_width)

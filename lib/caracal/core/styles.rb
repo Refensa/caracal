@@ -1,3 +1,4 @@
+# frozen_string_literal: true
 require 'caracal/core/models/style_model'
 require 'caracal/errors'
 
@@ -37,8 +38,8 @@ module Caracal
           
           #============== ATTRIBUTES ==========================
           
-          def style(options={}, &block)
-            model = Caracal::Core::Models::StyleModel.new(options, &block)
+          def style(**options, &block)
+            model = Caracal::Core::Models::StyleModel.new(**options, &block)
             
             if model.valid?
               register_style(model)

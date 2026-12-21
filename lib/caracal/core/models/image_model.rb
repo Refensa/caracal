@@ -1,3 +1,4 @@
+# frozen_string_literal: true
 require 'caracal/core/models/base_model'
 
 
@@ -37,7 +38,7 @@ module Caracal
         
         
         # initialization
-        def initialize(options={}, &block)
+        def initialize(**options, &block)
           @image_ppi    = DEFAULT_IMAGE_PPI
           @image_width  = DEFAULT_IMAGE_WIDTH
           @image_height = DEFAULT_IMAGE_HEIGHT
@@ -47,7 +48,7 @@ module Caracal
           @image_left   = DEFAULT_IMAGE_LEFT
           @image_right  = DEFAULT_IMAGE_RIGHT
           
-          super options, &block
+          super(**options, &block)
         end
         
         

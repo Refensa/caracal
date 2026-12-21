@@ -1,3 +1,4 @@
+# frozen_string_literal: true
 module Caracal
   module Errors
     # This error is raised whenever a model is created with 

@@ -1,3 +1,4 @@
+# frozen_string_literal: true
 require 'caracal/core/models/image_model'
 require 'caracal/errors'
 
@@ -16,11 +17,10 @@ module Caracal
           # Public Methods
           #-------------------------------------------------------------
           
-          def img(*args, &block)
-            options = Caracal::Utilities.extract_options!(args)
-            options.merge!({ url: args.first }) if args.first
-            
-            model = Caracal::Core::Models::ImageModel.new(options, &block)
+          def img(url = nil, **options, &block)
+            options[:url] = url if url
+
+            model = Caracal::Core::Models::ImageModel.new(**options, &block)
             if model.valid?
               contents << model
             else

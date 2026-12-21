@@ -1,3 +1,4 @@
+# frozen_string_literal: true
 require 'caracal/core/models/base_model'
 
 
@@ -25,12 +26,12 @@ module Caracal
         attr_reader :page_orientation
 
         # initialization
-        def initialize(options={}, &block)
+        def initialize(**options, &block)
           @page_width       = DEFAULT_PAGE_WIDTH
           @page_height      = DEFAULT_PAGE_HEIGHT
           @page_orientation = DEFAULT_PAGE_ORIENTATION
 
-          super options, &block
+          super(**options, &block)
         end
 
 
