@@ -229,6 +229,24 @@ describe 'positional options hash compatibility' do
       expect(snapshot(a)).to eq(snapshot(b))
     end
 
+    it 'cell_style does not mutate the caller\'s options, so every sibling cell gets the same styles' do
+      [:hash, :kw].each do |style|
+        opts  = { background: '00ff00', bold: true }
+        table = Caracal::Core::Models::TableModel.new(data: [['a', 'b', 'c']])
+        style == :hash ? table.cell_style(table.rows[0], opts) : table.cell_style(table.rows[0], **opts)
+
+        expect(opts).to eq({ background: '00ff00', bold: true })
+        expect(table.rows[0].map(&:cell_background)).to all(eq('00ff00'))
+      end
+    end
+
+    it 'TableCellModel.new with content does not mutate the caller\'s options' do
+      opts = { content: 'a', background: 'ff0000' }
+      Caracal::Core::Models::TableCellModel.new(opts)
+      Caracal::Core::Models::TableCellModel.new(**opts)
+      expect(opts).to eq({ content: 'a', background: 'ff0000' })
+    end
+
     it 'table border_* and margins accept a Hash' do
       a = Caracal::Core::Models::TableModel.new(data: [['a']])
       b = Caracal::Core::Models::TableModel.new(data: [['a']])

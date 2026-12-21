@@ -32,7 +32,7 @@ module Caracal
         # initialization
         def initialize(**options, &block)
           content = options.delete(:content) { "" }
-          text(content, **options.dup)
+          text(content, **options)
           super(**options, &block)
         end
 

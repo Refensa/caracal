@@ -37,7 +37,7 @@ module Caracal
           @cell_vertical_align  = DEFAULT_CELL_VERTICAL_ALIGN
 
           if content = options.delete(:content)
-            p(content, **options.dup)
+            p(content, **options)
           end
 
           super(**options, &block)
@@ -69,9 +69,7 @@ module Caracal
         #
         # In all cases, invalid options will simply be ignored.
         #
-        def apply_styles(**opts)
-          options = opts.dup
-
+        def apply_styles(**options)
           # first, try apply to self
           options.each do |(k,v)|
             send(k, v)  if respond_to?(k)
