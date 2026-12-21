@@ -35,11 +35,11 @@ module Caracal
         alias_method :link_vertical_align,  :text_vertical_align
 
         # initialization
-        def initialize(options={}, &block)
+        def initialize(**options, &block)
           @text_color     = DEFAULT_LINK_COLOR
           @text_underline = DEFAULT_LINK_UNDERLINE
 
-          super options, &block
+          super(**options, &block)
         end
 
 

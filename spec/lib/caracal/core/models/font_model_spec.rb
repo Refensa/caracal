@@ -1,7 +1,7 @@
 require 'spec_helper'
 
 describe Caracal::Core::Models::FontModel do
-  subject { described_class.new({ name: 'Arial' }) }
+  subject { described_class.new(name: 'Arial') }
   
   
   #-------------------------------------------------------------

@@ -1,8 +1,8 @@
 require 'spec_helper'
 
 describe Caracal::Core::ListStyles do
-  let(:s1) { Caracal::Core::Models::ListStyleModel.new({ type: :ordered, level: 10, format: 'decimal',     value: '%1.' }) }
-  let(:s2) { Caracal::Core::Models::ListStyleModel.new({ type: :ordered, level: 11, format: 'lowerLetter', value: '%2.' }) }
+  let(:s1) { Caracal::Core::Models::ListStyleModel.new(type: :ordered, level: 10, format: 'decimal',     value: '%1.') }
+  let(:s2) { Caracal::Core::Models::ListStyleModel.new(type: :ordered, level: 11, format: 'lowerLetter', value: '%2.') }
   
   subject  { Caracal::Document.new }
   
@@ -36,7 +36,7 @@ describe Caracal::Core::ListStyles do
     describe '.list_style' do
       it 'delegates to registration method' do
         expect(subject).to receive(:register_list_style)
-        subject.list_style({ type: :ordered, level: 2, format: 'decimal', value: '2f.' })
+        subject.list_style(type: :ordered, level: 2, format: 'decimal', value: '2f.')
       end
     end
     

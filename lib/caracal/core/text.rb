@@ -20,11 +20,10 @@ module Caracal
           
           #============== PARAGRAPHS ==========================
           
-          def p(*args, &block)
-            options = Caracal::Utilities.extract_options!(args)
-            options.merge!({ content: args.first }) if args.first
-            
-            model = Caracal::Core::Models::ParagraphModel.new(options, &block)
+          def p(content = nil, **options, &block)
+            options[:content] = content if content
+
+            model = Caracal::Core::Models::ParagraphModel.new(**options, &block)
             if model.valid?
               contents << model
             else
@@ -32,18 +31,17 @@ module Caracal
             end
             model
           end
-          
-          
+
+
           #============== HEADINGS ============================
-          
+
           # All heading methods simply delegate to the paragraph
           # model with an explicitly set style class.
           #
           [:h1, :h2, :h3, :h4, :h5, :h6].each do |cmd|
-            define_method "#{ cmd }" do |*args, &block|
-              options = Caracal::Utilities.extract_options!(args)
-              options.merge!({ style: style_id_for_header(cmd) })
-              p(args.first, options, &block)
+            define_method cmd do |content = nil, **options, &block|
+              options[:style] = style_id_for_header(cmd)
+              p(content, **options, &block)
             end
           end
           

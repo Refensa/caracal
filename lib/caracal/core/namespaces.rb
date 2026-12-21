@@ -44,8 +44,8 @@ module Caracal
 
           #============== ATTRIBUTES ==========================
 
-          def namespace(options={}, &block)
-            model = Caracal::Core::Models::NamespaceModel.new(options, &block)
+          def namespace(**options, &block)
+            model = Caracal::Core::Models::NamespaceModel.new(**options, &block)
             if model.valid?
               ns = register_namespace(model)
             else

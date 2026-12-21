@@ -81,7 +81,7 @@ describe Caracal::Core::Models::TableModel do
       
       # border attrs
       describe 'border attr tests' do
-        let(:model) { Caracal::Core::Models::BorderModel.new({ color: '000000', line: :double, size: 10, spacing: 2 }) }
+        let(:model) { Caracal::Core::Models::BorderModel.new(color: '000000', line: :double, size: 10, spacing: 2) }
         
         before do
           allow(subject).to receive(:table_border_color).and_return('auto')

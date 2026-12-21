@@ -39,14 +39,14 @@ module Caracal
         attr_reader :table_border_vertical    # returns border model
         
         # initialization
-        def initialize(options={}, &block)
+        def initialize(**options, &block)
           @table_align          = DEFAULT_TABLE_ALIGN
           @table_border_color   = DEFAULT_TABLE_BORDER_COLOR
           @table_border_line    = DEFAULT_TABLE_BORDER_LINE
           @table_border_size    = DEFAULT_TABLE_BORDER_SIZE
           @table_border_spacing = DEFAULT_TABLE_BORDER_SPACING
-          
-          super options, &block
+
+          super(**options, &block)
         end
         
         
@@ -95,10 +95,10 @@ module Caracal
         #   t.cell_style t.rows[0], background: '3366cc', color: 'ffffff', bold: true
         # end
         #
-        def cell_style(models, options={})
+        def cell_style(models, **options)
           [models].flatten.compact.each do |m|
-            m.apply_styles(options)
-          end  
+            m.apply_styles(**options)
+          end
         end
         
         
@@ -130,9 +130,9 @@ module Caracal
         
         # models
         [:top, :bottom, :left, :right, :horizontal, :vertical].each do |m|
-          define_method "border_#{ m }" do |options = {}, &block|
-            options.merge!({ type: m })
-            instance_variable_set("@table_border_#{ m }", Caracal::Core::Models::BorderModel.new(options, &block))
+          define_method "border_#{m}" do |**options, &block|
+            options[:type] = m
+            instance_variable_set("@table_border_#{m}", Caracal::Core::Models::BorderModel.new(**options, &block))
           end
         end
         
@@ -159,11 +159,11 @@ module Caracal
                 when Caracal::Core::Models::TableCellModel
                   data_cell
                 when Hash
-                  Caracal::Core::Models::TableCellModel.new(data_cell)
+                  Caracal::Core::Models::TableCellModel.new(**data_cell)
                 when Proc
                   Caracal::Core::Models::TableCellModel.new(&data_cell)
                 else
-                  Caracal::Core::Models::TableCellModel.new({ content: data_cell.to_s })
+                  Caracal::Core::Models::TableCellModel.new(content: data_cell.to_s)
                 end
               end
             end

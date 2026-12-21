@@ -27,11 +27,11 @@ module Caracal
         
         
         # initialization
-        def initialize(options={}, &block)
+        def initialize(**options, &block)
           @list_type  = DEFAULT_LIST_TYPE
           @list_level = DEFAULT_LIST_LEVEL
           
-          super options, &block
+          super(**options, &block)
         end
         
         
@@ -92,13 +92,12 @@ module Caracal
         #=============== SUB-METHODS ===========================
         
         # .li
-        def li(*args, &block)
-          options = Caracal::Utilities.extract_options!(args)
-          options.merge!({ content: args.first }) if args.first
-          options.merge!({ type:    list_type  })
-          options.merge!({ level:   list_level })
-          
-          model = Caracal::Core::Models::ListItemModel.new(options, &block)
+        def li(content = nil, **options, &block)
+          options[:content] = content if content
+          options[:type]    = list_type
+          options[:level]   = list_level
+
+          model = Caracal::Core::Models::ListItemModel.new(**options, &block)
           if model.valid?
             items << model
           else

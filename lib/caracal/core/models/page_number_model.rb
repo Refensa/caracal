@@ -27,14 +27,14 @@ module Caracal
         attr_reader :page_number_show
 
         # initialization
-        def initialize(options={}, &block)
+        def initialize(**options, &block)
           @page_number_align        = DEFAULT_PAGE_NUMBER_ALIGN
           @page_number_label        = nil
           @page_number_label_size   = nil
           @page_number_number_size  = nil
           @page_number_show         = DEFAULT_PAGE_NUMBER_SHOW
 
-          super options, &block
+          super(**options, &block)
         end
 
 

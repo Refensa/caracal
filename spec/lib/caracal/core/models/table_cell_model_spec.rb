@@ -66,7 +66,7 @@ describe Caracal::Core::Models::TableCellModel do
       
       # margin attrs
       describe 'margin attr tests' do
-        let(:model) { Caracal::Core::Models::MarginModel.new({ top: 201, bottom: 202, left: 203, right: 204 }) }
+        let(:model) { Caracal::Core::Models::MarginModel.new(top: 201, bottom: 202, left: 203, right: 204) }
         
         before do
           allow(subject).to receive(:cell_margins).and_return(model)

@@ -53,13 +53,13 @@ module Caracal
         attr_reader :style_indent_first
 
         # initialization
-        def initialize(options={}, &block)
+        def initialize(**options, &block)
           @style_default = false
           @style_type    = DEFAULT_STYLE_TYPE
           @style_base    = DEFAULT_STYLE_BASE
           @style_next    = DEFAULT_STYLE_NEXT
 
-          super options, &block
+          super(**options, &block)
 
           if (style_id == DEFAULT_STYLE_BASE)
             @style_default    ||= true

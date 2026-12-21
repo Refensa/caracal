@@ -31,8 +31,8 @@ module Caracal
           
           #============== ATTRIBUTES ==========================
           
-          def font(options={}, &block)
-            model = Caracal::Core::Models::FontModel.new(options, &block)
+          def font(**options, &block)
+            model = Caracal::Core::Models::FontModel.new(**options, &block)
             
             if model.valid?
               register_font(model)

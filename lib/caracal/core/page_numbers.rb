@@ -35,11 +35,10 @@ module Caracal
           # This method controls whether and how page numbers are displayed
           # on the document.
           #
-          def page_numbers(*args, &block)
-            options = Caracal::Utilities.extract_options!(args)
-            options.merge!({ show: !!args.first }) unless args.first.nil?  # careful: just `args.first` is falsey
+          def page_numbers(show = nil, **options, &block)
+            options[:show] = !!show unless show.nil?
 
-            model = Caracal::Core::Models::PageNumberModel.new(options, &block)
+            model = Caracal::Core::Models::PageNumberModel.new(**options, &block)
             if model.valid?
               @page_number_align        = model.page_number_align
               @page_number_label        = model.page_number_label

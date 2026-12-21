@@ -109,9 +109,9 @@ module Caracal
       page_numbers
 
       [:font, :list_style, :namespace, :relationship, :style].each do |method|
-        collection = self.class.send("default_#{ method }s")
+        collection = self.class.send("default_#{method}s")
         collection.each do |item|
-          send(method, item)
+          send(method, **item)
         end
       end
 

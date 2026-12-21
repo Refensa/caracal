@@ -1,8 +1,8 @@
 require 'spec_helper'
 
 describe Caracal::Core::Fonts do
-  let(:f1) { Caracal::Core::Models::FontModel.new({ name: 'Helvetica' }) }
-  let(:f2) { Caracal::Core::Models::FontModel.new({ name: 'Garamond' }) }
+  let(:f1) { Caracal::Core::Models::FontModel.new(name: 'Helvetica') }
+  let(:f2) { Caracal::Core::Models::FontModel.new(name: 'Garamond') }
   
   subject { Caracal::Document.new }
   
@@ -36,7 +36,7 @@ describe Caracal::Core::Fonts do
     describe '.font' do
       it 'delegates font to registration method' do
         expect(subject).to receive(:register_font)
-        subject.font({ name: 'Helvetica' })
+        subject.font(name: 'Helvetica')
       end
     end
     
