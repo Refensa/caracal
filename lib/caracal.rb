@@ -39,3 +39,9 @@ Caracal::Core::Models::TableCellModel.class_eval do
   include Caracal::Core::Tables
   include Caracal::Core::Text
 end
+
+# Keep accepting a trailing positional options Hash (Ruby 2 calling style).
+# This has to run last, once every DSL method has been defined.
+#
+require 'caracal/core/positional_hash'
+Caracal::Core::PositionalHash.install!
